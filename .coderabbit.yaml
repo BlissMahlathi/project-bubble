@@ -1,0 +1,43 @@
+language: en-US
+
+reviews:
+  profile: assertive
+
+  request_changes_workflow: true
+
+  high_level_summary: true
+
+  review_status: true
+
+  poem: false
+
+  collapse_walkthrough: false
+
+  path_instructions:
+    - path: "core/asm/**"
+      instructions: |
+        Review all x86-64 NASM Assembly carefully.
+        Check register preservation, syscall conventions,
+        memory boundaries, stack alignment, ELF properties,
+        error handling and unsafe assumptions.
+        Never assume Assembly code is secure simply because
+        it compiles.
+
+    - path: "runtime/**"
+      instructions: |
+        Review process isolation, privilege separation,
+        Linux namespaces, seccomp, Landlock and resource limits.
+        Look for sandbox escape opportunities.
+
+    - path: "adapters/**"
+      instructions: |
+        Review ABI compatibility, pointer validation,
+        memory ownership, input validation and error handling.
+
+    - path: "intelligence/**"
+      instructions: |
+        Review detection reliability, false positives,
+        event integrity and possible denial-of-service risks.
+
+chat:
+  auto_reply: true
